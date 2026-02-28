@@ -1,6 +1,6 @@
 #!/usr/bin/env sh
 # install.sh — Weave Agent Fleet installer
-# Usage: curl -fsSL https://github.com/pgermishuys/weave-agent-fleet/releases/latest/download/install.sh | sh
+# Usage: curl -fsSL https://get.tryweave.io/agent-fleet.sh | sh
 #
 # Environment variables:
 #   WEAVE_VERSION      — Install a specific version (e.g., "0.1.0"). Default: latest.
@@ -38,6 +38,14 @@ detect_platform() {
   case "$OS" in
     Darwin) PLATFORM="darwin" ;;
     Linux)  PLATFORM="linux" ;;
+    MINGW*|MSYS*|CYGWIN*)
+      echo ""
+      warn "It looks like you're on Windows. Use the PowerShell installer instead:"
+      echo ""
+      echo "  irm https://github.com/${REPO}/releases/latest/download/install.ps1 | iex"
+      echo ""
+      exit 1
+      ;;
     *)      error "Unsupported operating system: $OS. Only macOS and Linux are supported." ;;
   esac
 
