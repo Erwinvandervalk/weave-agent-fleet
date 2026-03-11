@@ -15,12 +15,13 @@ import { useDiffs } from "@/hooks/use-diffs";
 import { apiFetch } from "@/lib/api-client";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
-import { FolderOpen, GitBranch, GitCompare, Server, Clock, Hash, Square, RotateCcw, Trash2, MessageSquare, OctagonX, AlertTriangle, RefreshCw, ArrowLeft, ChevronRight } from "lucide-react";
+import { FolderOpen, GitBranch, GitCompare, GitFork, Server, Clock, Hash, Square, RotateCcw, Trash2, MessageSquare, OctagonX, AlertTriangle, RefreshCw, ArrowLeft, ChevronRight } from "lucide-react";
 import { useTerminateSession } from "@/hooks/use-terminate-session";
 import { useAbortSession } from "@/hooks/use-abort-session";
 import { useResumeSession } from "@/hooks/use-resume-session";
 import { useDeleteSession } from "@/hooks/use-delete-session";
 import { ConfirmDeleteSessionDialog } from "@/components/fleet/confirm-delete-session-dialog";
+import { ForkSessionDialog } from "@/components/session/fork-session-dialog";
 import { extractLatestTodos } from "@/lib/todo-utils";
 import { TodoSidebarPanel } from "@/components/session/todo-sidebar-panel";
 import { DiffViewer } from "@/components/session/diff-viewer";
@@ -70,6 +71,7 @@ export default function SessionDetailPage() {
   const [abortConfirm, setAbortConfirm] = useState(false);
   const [isResumable, setIsResumable] = useState(false);
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
+  const [showForkDialog, setShowForkDialog] = useState(false);
 
   const promptFocusRef = useRef<(() => void) | null>(null);
   const { registerCommand, unregisterCommand } = useCommandRegistry();
@@ -330,6 +332,16 @@ export default function SessionDetailPage() {
                 {activeAgentName.charAt(0).toUpperCase() + activeAgentName.slice(1)}
               </Badge>
             )}
+            <Button
+              variant="ghost"
+              size="sm"
+              className="h-7 px-2 text-xs gap-1"
+              onClick={() => setShowForkDialog(true)}
+              title="New context window — start a fresh session in the same workspace"
+            >
+              <GitFork className="h-3 w-3" />
+              New context window
+            </Button>
             {!isStopped && sessionStatus === "busy" && (
               <Button
                 variant={abortConfirm ? "destructive" : "outline"}
