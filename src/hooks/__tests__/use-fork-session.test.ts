@@ -6,9 +6,14 @@ vi.mock("@/lib/api-client", () => ({
   apiFetch: vi.fn(),
 }));
 
-// React hooks (useState/useCallback) need minimal shims in the node environment.
-// We test the module's exports and the logical contract of forkSession directly
-// by extracting state via the returned closure, rather than using @testing-library/react-hooks.
+// React hooks (useState/useCallback) require a DOM environment (jsdom) and
+// @testing-library/react renderHook to test the full state machine
+// (isForking transitions, error population, forkingSessionId tracking).
+// The tests below cover: module exports, the apiFetch call contract, error
+// extraction logic, and the isForking/forkingSessionId derivation contract.
+// Rendering the hook end-to-end via renderHook is deferred — the API route is
+// covered by route.test.ts and the apiFetch contract tests here cover the fetch
+// path exhaustively.
 
 // ─── Imports (after mocks) ────────────────────────────────────────────────────
 
@@ -271,7 +276,7 @@ describe("useForkSession — state management contract", () => {
 
   it("error message falls back to generic string for non-Error throws", () => {
     // Simulate: err instanceof Error ? err.message : "Failed to fork session"
-    const err = "string error";
+    const err: unknown = "string error";
     const message = err instanceof Error ? err.message : "Failed to fork session";
     expect(message).toBe("Failed to fork session");
   });

@@ -687,6 +687,12 @@ export default function SessionDetailPage() {
         onConfirm={handlePermanentDelete}
         isDeleting={isDeleting}
       />
+
+      <ForkSessionDialog
+        sourceSessionId={sessionId}
+        open={showForkDialog}
+        onOpenChange={setShowForkDialog}
+      />
     </div>
   );
 }
