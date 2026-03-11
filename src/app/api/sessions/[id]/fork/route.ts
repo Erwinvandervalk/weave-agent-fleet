@@ -102,7 +102,7 @@ export async function POST(
       );
     }
 
-    // Step 7: Persist the new session to DB, linking it to the source session as parent
+    // Step 7: Persist the new session to DB — no parent link, this is a fresh independent session
     const sessionDbId = randomUUID();
     try {
       insertSession({
@@ -112,7 +112,7 @@ export async function POST(
         opencode_session_id: session.id,
         title: session.title ?? title,
         directory: newWorkspace.directory,
-        parent_session_id: dbSession.id,
+        parent_session_id: null,
       });
     } catch (err) {
       log.warn("fork-route", "Failed to persist forked session to DB — running in-memory only", {
